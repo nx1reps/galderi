@@ -1,26 +1,58 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --galderi-alabaster: #FAF7F5;
+  --galderi-porcelain: #FFFFFF;
+  --galderi-ink: #241915;
+  --galderi-muted: #6E5A52;
+  --galderi-border: #EAE1DB;
+  --galderi-coral: #F28A7B;
+  --galderi-terracotta: #C86D5B;
+  --galderi-sienna: #A65645;
+  --galderi-espresso: #7B432D;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-alabaster: var(--galderi-alabaster);
+  --color-porcelain: var(--galderi-porcelain);
+  --color-ink: var(--galderi-ink);
+  --color-muted: var(--galderi-muted);
+  --color-hairline: var(--galderi-border);
+  --color-coral: var(--galderi-coral);
+  --color-terracotta: var(--galderi-terracotta);
+  --color-sienna: var(--galderi-sienna);
+  --color-espresso: var(--galderi-espresso);
+  --font-serif: var(--font-cormorant), "Cormorant Garamond", Georgia, serif;
+  --font-sans: var(--font-jakarta), "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  scroll-behavior: smooth;
+  background-color: var(--galderi-alabaster);
+  color: var(--galderi-ink);
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background-color: var(--galderi-alabaster);
+  color: var(--galderi-ink);
+  font-family: var(--font-sans);
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+::selection {
+  background-color: rgba(242, 138, 123, 0.24);
+  color: var(--galderi-ink);
+}
+
+.galderi-gradient-bg {
+  background: linear-gradient(95deg, #F28A7B 0%, #C86D5B 42%, #A65645 72%, #7B432D 100%);
+}
+
+.galderi-gradient-text {
+  background: linear-gradient(95deg, #F28A7B 0%, #C86D5B 42%, #A65645 72%, #7B432D 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
 }
