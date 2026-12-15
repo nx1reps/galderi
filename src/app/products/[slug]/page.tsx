@@ -31,7 +31,7 @@ export async function generateMetadata({
   const canonicalUrl = `${SITE_CONFIG.url}/products/${product.slug}`;
 
   return {
-    title: `${product.name} — ${product.subtitle}`,
+    title: `${product.name}, ${product.subtitle}`,
     description: product.shortDescription,
     alternates: {
       canonical: canonicalUrl,

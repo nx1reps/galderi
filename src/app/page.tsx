@@ -1,225 +1,173 @@
+import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight, Droplets, Leaf, ShieldCheck, Sparkles } from "lucide-react";
 import { HomeCollection } from "@/components/HomeCollection";
-import {
-  EditorialReveal,
-  ParallaxEditorialImage,
-} from "@/components/MotionPrimitives";
+import { LookbookPairings } from "@/components/LookbookPairings";
+import { EditorialReveal } from "@/components/MotionPrimitives";
 
-const RITUAL_STEPS = [
+const RITUAL_CHAPTERS = [
   {
     step: "01",
-    name: "Prepare with Dew",
+    title: "Prepare with Dew",
     product: "Essence Botanique du Matin",
     slug: "essence-botanique-matin",
-    note: "Press cool fermented birch sap onto freshly cleansed skin so active serums drink in evenly.",
+    description:
+      "Press cool fermented birch sap and orange blossom distillate onto freshly cleansed skin so active serums absorb evenly.",
   },
   {
     step: "02",
-    name: "Illuminate & Calm",
+    title: "Restore Clarity",
     product: "Sérum Éclat Cellulaire",
     slug: "serum-eclat-cellulaire",
-    note: "Two drops of bio-fermented niacinamide and Damask rose hydrosol quiet surface redness.",
+    description:
+      "Two drops of bio-fermented niacinamide and Damask rose hydrosol quiet surface redness and refine texture.",
   },
   {
     step: "03",
-    name: "Seal in Cashmere",
+    title: "Seal in Cashmere",
     product: "Crème Velours Barrière",
     slug: "creme-velours-barriere",
-    note: "Five skin-identical ceramides wrap the barrier in a breathable, soft-focus satin veil.",
-  },
-];
-
-const CRAFT_PILLARS = [
-  {
-    icon: Leaf,
-    title: "Grasse Botanicals",
     description:
-      "Cold-distilled rose hydrosols and orange blossom harvested at dawn in small seasonal lots.",
-  },
-  {
-    icon: Droplets,
-    title: "Bio-Fermented Actives",
-    description:
-      "Slow fermentation refines molecular weight so potent niacinamide and ectoin never sting.",
-  },
-  {
-    icon: ShieldCheck,
-    title: "Barrier-First Philosophy",
-    description:
-      "Zero stripping alcohols, zero synthetic fragrance, and zero silicones that mask rather than mend.",
-  },
-  {
-    icon: Sparkles,
-    title: "Refillable Glassware",
-    description:
-      "Heavyweight frosted glass and brushed bronze closures built to live permanently on your vanity.",
+      "Five biomimetic ceramides wrap the skin barrier in a breathable, soft-focus satin veil.",
   },
 ];
 
 export default function HomePage() {
   return (
-    <div className="overflow-hidden">
-      {/* 1. HAUTE-COUTURE EDITORIAL HERO */}
-      <section className="relative border-b border-hairline bg-alabaster">
-        <div className="mx-auto grid max-w-7xl items-center gap-12 px-6 py-16 lg:grid-cols-12 lg:gap-14 lg:px-12 lg:py-24">
-          <div className="lg:col-span-6">
-            <EditorialReveal>
-              <p className="text-[11px] font-semibold uppercase tracking-[0.26em] text-terracotta">
-                Maison Galderi · Paris &amp; Grasse
-              </p>
-              <h1 className="mt-5 font-serif text-5xl font-semibold leading-[1.04] tracking-tight text-ink sm:text-6xl lg:text-[4.25rem]">
-                Quiet Alchemy for{" "}
-                <span className="galderi-gradient-text italic font-medium">
-                  Luminous
-                </span>{" "}
-                Skin.
-              </h1>
-              <p className="mt-6 max-w-lg text-base leading-relaxed text-muted sm:text-lg">
-                Formulated in small batches between Grasse and Paris, Galderi
-                pairs cold-pressed botanicals with bio-fermented clinical
-                actives—textures that melt like silk and restore calm, resilient
-                radiance.
-              </p>
+    <div>
+      {/* 1. FULL-BLEED EDITORIAL HERO */}
+      <section className="relative flex min-h-[78vh] w-full items-end overflow-hidden bg-ink lg:min-h-[85vh]">
+        <Image
+          src="/images/hero-atelier.jpg"
+          alt="Galderi haute-couture skincare vessels arranged on warm travertine stone plinths"
+          fill
+          priority
+          sizes="100vw"
+          className="object-cover object-center"
+        />
+        <div className="absolute inset-0 bg-gradient-to-t from-ink/75 via-ink/25 to-transparent" />
 
-              <div className="mt-9 flex flex-wrap items-center gap-4">
-                <Link
-                  href="#collection"
-                  className="galderi-gradient-bg inline-flex items-center gap-3 rounded-full px-8 py-4 text-xs font-semibold uppercase tracking-[0.2em] text-porcelain shadow-sm transition-opacity hover:opacity-95"
-                >
-                  <span>Explore Collection</span>
-                  <ArrowRight className="h-3.5 w-3.5" />
-                </Link>
-                <Link
-                  href="/products/coffret-rituel-maison"
-                  className="inline-flex items-center gap-2 rounded-full border border-hairline bg-porcelain px-7 py-4 text-xs font-semibold uppercase tracking-[0.18em] text-ink transition-colors hover:border-terracotta/70 hover:text-espresso"
-                >
-                  <span>The Atelier Coffret</span>
-                </Link>
-              </div>
-            </EditorialReveal>
-          </div>
-
-          <div className="lg:col-span-6">
-            <EditorialReveal delay={0.12}>
-              <div className="relative aspect-[16/11] w-full overflow-hidden rounded-2xl border border-hairline bg-porcelain shadow-[0_24px_64px_-24px_rgba(36,25,21,0.18)] lg:aspect-[5/4]">
-                <ParallaxEditorialImage
-                  src="/images/hero-atelier.jpg"
-                  alt="Galderi haute-couture skincare bottles on warm travertine plinths in morning light"
-                  className="h-full w-full"
-                  priority
-                  sizes="(max-width: 1024px) 100vw, 600px"
-                />
-              </div>
-            </EditorialReveal>
-          </div>
+        <div className="relative z-10 mx-auto w-full max-w-[1440px] px-6 pb-16 pt-32 lg:px-12 lg:pb-24">
+          <EditorialReveal>
+            <p className="text-[11px] font-semibold uppercase tracking-[0.26em] text-alabaster/80">
+              Maison Galderi Paris
+            </p>
+            <h1 className="mt-4 max-w-2xl font-serif text-5xl font-bold leading-[1.02] tracking-tight text-porcelain sm:text-6xl lg:text-7xl">
+              Quiet Alchemy for Luminous Skin
+            </h1>
+            <p className="mt-5 max-w-lg text-sm leading-relaxed text-alabaster/85 sm:text-base">
+              Small-batch botanical formulations crafted between Grasse and
+              Paris. Tactile textures calibrated for barrier strength and
+              unhurried radiance.
+            </p>
+            <div className="mt-8">
+              <Link
+                href="#skincare"
+                className="inline-block border border-porcelain bg-porcelain px-8 py-4 text-[11px] font-semibold uppercase tracking-[0.22em] text-ink transition-colors hover:bg-transparent hover:text-porcelain"
+              >
+                Discover the Collection
+              </Link>
+            </div>
+          </EditorialReveal>
         </div>
       </section>
 
-      {/* 2. EDITORIAL COLLECTION WITH INTERACTIVE CATEGORY FILTERS */}
+      {/* 2. ASYMMETRIC LOOKBOOK & PRODUCT PAIRING */}
+      <LookbookPairings />
+
+      {/* 3. MAISON CATALOG GRID WITH HAIRLINE CATEGORY FILTERS */}
       <HomeCollection />
 
-      {/* 3. TEXTURE & RITUAL HIGHLIGHT SECTION */}
+      {/* 4. FULL-BLEED CAMPAIGN CHAPTER BANNER */}
       <section
-        id="ritual"
-        className="border-y border-hairline bg-porcelain py-24 lg:py-32"
+        id="rituals"
+        className="relative flex min-h-[64vh] w-full items-center overflow-hidden border-y border-hairline bg-ink"
       >
-        <div className="mx-auto grid max-w-7xl items-center gap-14 px-6 lg:grid-cols-12 lg:px-12">
-          <div className="lg:col-span-6">
-            <EditorialReveal>
-              <div className="relative aspect-[4/5] w-full overflow-hidden rounded-2xl border border-hairline bg-alabaster">
-                <ParallaxEditorialImage
-                  src="/images/ritual-texture.jpg"
-                  alt="Silky ivory-rose cream emulsion and amber botanical serum droplets on travertine stone"
-                  className="h-full w-full"
-                  sizes="(max-width: 1024px) 100vw, 560px"
-                />
-              </div>
-            </EditorialReveal>
-          </div>
+        <Image
+          src="/images/product-ritual-coffret.jpg"
+          alt="Le Coffret Rituel de la Maison three-piece skincare wardrobe"
+          fill
+          sizes="100vw"
+          className="object-cover object-center opacity-80"
+        />
+        <div className="absolute inset-0 bg-ink/50" />
 
-          <div className="lg:col-span-6">
-            <EditorialReveal delay={0.1}>
-              <p className="text-[11px] font-semibold uppercase tracking-[0.24em] text-terracotta">
-                The Daily Gesture
+        <div className="relative z-10 mx-auto w-full max-w-[1440px] px-6 py-24 lg:px-12">
+          <EditorialReveal>
+            <div className="max-w-xl">
+              <p className="text-[11px] font-semibold uppercase tracking-[0.26em] text-coral">
+                The Atelier Wardrobe
               </p>
-              <h2 className="mt-3 font-serif text-4xl font-semibold leading-tight tracking-tight text-ink sm:text-5xl">
-                Three Unhurried Steps from Dawn to Rest
+              <h2 className="mt-3 font-serif text-4xl font-bold leading-tight text-porcelain sm:text-5xl">
+                Le Coffret Rituel de la Maison
               </h2>
-              <p className="mt-5 text-base leading-relaxed text-muted">
-                We believe skincare should feel like a quiet pause rather than a
-                ten-step chore. Every Galderi texture is calibrated to layer
-                without pilling, leaving skin cushioned, calm, and unmistakably
-                alive.
+              <p className="mt-4 text-sm leading-relaxed text-alabaster/85 sm:text-base">
+                Our three full-size signature vessels housed in an architectural
+                ivory linen keepsake box with a brushed bronze dosing spatula.
               </p>
-
-              <div className="mt-10 divide-y divide-hairline border-y border-hairline">
-                {RITUAL_STEPS.map((item) => (
-                  <Link
-                    key={item.step}
-                    href={`/products/${item.slug}`}
-                    className="group flex items-start gap-5 py-5 transition-colors hover:bg-alabaster/60"
-                  >
-                    <span className="font-serif text-2xl font-semibold text-terracotta">
-                      {item.step}
-                    </span>
-                    <div className="flex-1">
-                      <div className="flex items-center justify-between gap-2">
-                        <h3 className="font-serif text-xl font-semibold text-ink group-hover:text-espresso">
-                          {item.name}
-                        </h3>
-                        <span className="text-[11px] font-semibold uppercase tracking-[0.16em] text-muted group-hover:text-espresso">
-                          {item.product} →
-                        </span>
-                      </div>
-                      <p className="mt-1.5 text-sm leading-relaxed text-muted">
-                        {item.note}
-                      </p>
-                    </div>
-                  </Link>
-                ))}
+              <div className="mt-8 flex flex-wrap gap-4">
+                <Link
+                  href="/products/coffret-rituel-maison"
+                  className="border border-porcelain bg-porcelain px-8 py-4 text-[11px] font-semibold uppercase tracking-[0.2em] text-ink transition-colors hover:bg-transparent hover:text-porcelain"
+                >
+                  Explore the Coffret
+                </Link>
               </div>
-            </EditorialReveal>
-          </div>
+            </div>
+          </EditorialReveal>
         </div>
       </section>
 
-      {/* 4. MAISON PROVENANCE & CRAFT PILLARS */}
-      <section id="maison" className="mx-auto max-w-7xl px-6 py-24 lg:px-12 lg:py-32">
-        <EditorialReveal>
-          <div className="mx-auto max-w-2xl text-center">
-            <p className="text-[11px] font-semibold uppercase tracking-[0.24em] text-terracotta">
-              The Atelier Standard
-            </p>
-            <h2 className="mt-3 font-serif text-4xl font-semibold tracking-tight text-ink sm:text-5xl">
-              Restraint, Provenance, and Tactile Proof
-            </h2>
-            <p className="mt-4 text-base leading-relaxed text-muted">
-              Each batch is numbered, dermatologically tested on sensitive skin,
-              and poured into UV-shielded glass vessels designed to age with grace.
-            </p>
+      {/* 5. THE MAISON & DAILY RITUAL EDITORIAL CHAPTER */}
+      <section
+        id="maison"
+        className="mx-auto max-w-[1440px] px-6 py-24 lg:px-12 lg:py-32"
+      >
+        <div className="grid gap-16 lg:grid-cols-12">
+          <div className="lg:col-span-5" id="journal">
+            <EditorialReveal>
+              <p className="text-[11px] font-semibold uppercase tracking-[0.22em] text-terracotta">
+                Atelier Journal
+              </p>
+              <h2 className="mt-3 font-serif text-4xl font-bold leading-tight text-ink sm:text-5xl">
+                Three Gestures from Dawn to Rest
+              </h2>
+              <p className="mt-5 text-sm leading-relaxed text-muted sm:text-base">
+                Between Grasse and Paris, our chemists work with slow
+                fermentation and cold-pressed botanicals rather than harsh
+                stripping agents. Every formula is dermatologically tested on
+                sensitive skin and poured into UV-shielded glass.
+              </p>
+            </EditorialReveal>
           </div>
-        </EditorialReveal>
 
-        <div className="mt-16 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-          {CRAFT_PILLARS.map((pillar, idx) => {
-            const Icon = pillar.icon;
-            return (
-              <EditorialReveal key={pillar.title} delay={idx * 0.06}>
-                <div className="flex h-full flex-col rounded-2xl border border-hairline bg-porcelain p-7">
-                  <div className="mb-5 flex h-11 w-11 items-center justify-center rounded-full bg-alabaster text-espresso">
-                    <Icon className="h-5 w-5" strokeWidth={1.4} />
+          <div className="lg:col-span-7">
+            <div className="divide-y divide-hairline border-y border-hairline">
+              {RITUAL_CHAPTERS.map((chapter) => (
+                <Link
+                  key={chapter.step}
+                  href={`/products/${chapter.slug}`}
+                  className="group grid gap-4 py-7 transition-colors hover:bg-porcelain sm:grid-cols-12 sm:items-baseline sm:px-4"
+                >
+                  <span className="font-serif text-2xl font-bold text-terracotta sm:col-span-2">
+                    {chapter.step}
+                  </span>
+                  <div className="sm:col-span-6">
+                    <h3 className="font-serif text-2xl font-bold text-ink group-hover:text-espresso">
+                      {chapter.title}
+                    </h3>
+                    <p className="mt-1.5 text-sm leading-relaxed text-muted">
+                      {chapter.description}
+                    </p>
                   </div>
-                  <h3 className="font-serif text-2xl font-semibold text-ink">
-                    {pillar.title}
-                  </h3>
-                  <p className="mt-3 text-sm leading-relaxed text-muted">
-                    {pillar.description}
-                  </p>
-                </div>
-              </EditorialReveal>
-            );
-          })}
+                  <div className="sm:col-span-4 sm:text-right">
+                    <span className="text-[11px] font-semibold uppercase tracking-[0.16em] text-ink underline underline-offset-4 group-hover:text-terracotta">
+                      {chapter.product}
+                    </span>
+                  </div>
+                </Link>
+              ))}
+            </div>
+          </div>
         </div>
       </section>
     </div>

@@ -8,7 +8,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/terms",
     "/privacy",
     "/shipping-returns",
-    "/disclaimer",
+    "/skincare-disclaimer",
   ].map((route) => ({
     url: `${SITE_CONFIG.url}${route}`,
     lastModified: new Date("2026-12-14"),

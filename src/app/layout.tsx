@@ -25,7 +25,7 @@ const jakarta = Plus_Jakarta_Sans({
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_CONFIG.url),
   title: {
-    default: "Galderi — Haute-Couture Botanical Skincare",
+    default: "Galderi | Haute-Couture Botanical Skincare",
     template: "%s | Galderi",
   },
   description: SITE_CONFIG.description,
@@ -44,7 +44,7 @@ export const metadata: Metadata = {
     locale: "en_US",
     url: SITE_CONFIG.url,
     siteName: SITE_CONFIG.name,
-    title: "Galderi — Haute-Couture Botanical Skincare",
+    title: "Galderi | Haute-Couture Botanical Skincare",
     description: SITE_CONFIG.description,
     images: [
       {
@@ -57,7 +57,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Galderi — Haute-Couture Botanical Skincare",
+    title: "Galderi | Haute-Couture Botanical Skincare",
     description: SITE_CONFIG.description,
     images: ["/images/hero-atelier.jpg"],
   },

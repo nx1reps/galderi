@@ -20,7 +20,7 @@ export default function PrivacyPage() {
         {
           heading: "1. Information We Collect",
           body: [
-            "When you place an order, subscribe to The Atelier Dispatch, or contact our concierge, we collect the contact details you provide—such as your name, email address, shipping address, and gift note preferences.",
+            "When you place an order, subscribe to The Atelier Dispatch, or contact our concierge, we collect the contact details you provide, such as your name, email address, shipping address, and gift note preferences.",
             "Your shopping bag selection is stored locally in your browser (localStorage) so your chosen vessels remain waiting for you if you step away.",
           ],
         },

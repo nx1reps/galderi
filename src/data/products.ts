@@ -70,20 +70,20 @@ export const PRODUCTS: Product[] = [
     ],
     badge: "Maison Signature",
     shortDescription:
-      "A weightless water-silk serum that quiets visible redness and restores a lit-from-within morning clarity.",
+      "A weightless water-silk serum that quiets visible redness and restores morning clarity.",
     editorialStory:
-      "Created for skin fatigued by city air and restless schedules, Sérum Éclat Cellulaire pairs cold-pressed Damask rose hydrosol with slow-fermented niacinamide and alpine edelweiss peptides. Rather than forcing brightness with harsh acids, it coaxes the skin's own clarity back to the surface—leaving cheeks calm, supple, and noticeably even.",
+      "Created for skin fatigued by city air and long flights, Sérum Éclat Cellulaire pairs cold-pressed Damask rose hydrosol with slow-fermented niacinamide and alpine edelweiss peptides. Rather than forcing brightness with harsh acids, it coaxes the skin's natural clarity back to the surface, leaving cheeks calm and noticeably even.",
     textureNote:
-      "Cool, water-silk emulsion that vanishes into damp skin within seconds, leaving zero tackiness.",
-    scentProfile: "Faint crushed rose petal and warm mineral rain — naturally derived, no synthetic parfum.",
+      "Cool, water-silk emulsion that absorbs into damp skin within seconds, leaving zero tackiness.",
+    scentProfile: "Faint crushed rose petal and mineral rain. Naturally derived, no synthetic parfum.",
     skinBenefits: [
       "Softens post-blemish marks and uneven tone over 28 days of daily use",
       "Calms reactive redness while reinforcing the moisture barrier",
-      "Layers effortlessly beneath sunscreen, moisturizer, or bare skin",
+      "Layers effortlessly beneath sunscreen, cream, or bare skin",
     ],
     usageRitual: [
       "Warm two drops between clean fingertips immediately after cleansing or misting.",
-      "Press gently across the cheeks, forehead, and neck using upward palms—never rub.",
+      "Press gently across the cheeks, forehead, and neck with flat palms.",
       "Follow morning and evening with Crème Velours Barrière to seal in hydration.",
     ],
     keyIngredients: [
@@ -117,7 +117,7 @@ export const PRODUCTS: Product[] = [
     name: "Crème Velours Barrière",
     subtitle: "Biomimetic Cashmere Moisture Cream",
     category: "Creams",
-    concern: "Barrier Repair & Deep Hydration",
+    concern: "Barrier Repair & Hydration",
     price: 280,
     defaultVolume: "50 ml",
     sizes: [
@@ -126,20 +126,20 @@ export const PRODUCTS: Product[] = [
     ],
     badge: "Bestseller",
     shortDescription:
-      "Whipped cashmere-like moisture with five skin-identical ceramides that leaves a quiet, breathable satin veil.",
+      "Whipped cashmere moisture with five skin-identical ceramides and a quiet satin finish.",
     editorialStory:
-      "Most rich creams sit heavy on the skin; Crème Velours Barrière was whipped through a slow-cooling Parisian emulsion process so it melts the instant it meets body heat. Formulated with wild camellia seed butter and five biomimetic ceramides, it wraps compromised, wind-chapped, or over-exfoliated skin in a soft, velvet hush.",
+      "Most rich creams sit heavy on the skin. Crème Velours Barrière is whipped through a slow-cooling Parisian emulsion process so it melts on contact with body heat. Formulated with wild camellia seed butter and five biomimetic ceramides, it wraps dry or wind-chapped skin in a soft, breathable veil.",
     textureNote:
-      "Dense, whipped porcelain cream that transforms into a breathable cashmere veil on contact.",
+      "Dense, whipped porcelain cream that transforms into a breathable satin veil on contact.",
     scentProfile: "Subtle warm almond, white tea leaf, and clean botanical wax.",
     skinBenefits: [
-      "Replenishes depleted intercellular lipids within the first application",
-      "Prevents transepidermal water loss through dry cabin air and winter wind",
-      "Leaves a soft-focus satin finish that wears beautifully under makeup",
+      "Replenishes depleted intercellular lipids from the first application",
+      "Prevents moisture loss through dry cabin air and winter wind",
+      "Leaves a soft-focus satin finish that wears cleanly under makeup",
     ],
     usageRitual: [
       "Lift a pearl-sized amount using the brushed bronze spatula.",
-      "Emulsify briefly between the pads of your fingers until translucent.",
+      "Warm briefly between the pads of your fingers until translucent.",
       "Smooth outward from the center of the face down to the collarbone.",
     ],
     keyIngredients: [
@@ -156,7 +156,7 @@ export const PRODUCTS: Product[] = [
       {
         name: "Ectoin 2%",
         origin: "Halophilic Bio-Ferment",
-        role: "Binds hydration shells around stressed cells for 48-hour resilience.",
+        role: "Binds hydration shells around stressed cells for lasting resilience.",
       },
     ],
     fullIngredientsList:
@@ -180,20 +180,20 @@ export const PRODUCTS: Product[] = [
       { label: "Apothecary Flacon", volume: "30 ml", price: 220, sku: "GAL-ELX-30" },
     ],
     shortDescription:
-      "A dry-touch amber oil infused with sandalwood heartwood and 1.5% bakuchiol for rested, sculpted mornings.",
+      "A dry-touch amber oil infused with sandalwood heartwood and 1.5% pure bakuchiol.",
     editorialStory:
-      "Designed as the final unhurried gesture before sleep, Élixir Santal de Nuit pairs cold-pressed prickly pear seed oil with clinical-grade bakuchiol—a gentle botanical alternative to retinol that never peels or sensitizes. Its dry-touch finish cushions the skin through the night so you wake to rested contours and quiet luminosity.",
+      "Designed as the final gesture before sleep, Élixir Santal de Nuit pairs cold-pressed prickly pear seed oil with clinical-grade bakuchiol, a gentle botanical alternative to retinol that never peels or sensitizes. Its dry-touch finish cushions the skin overnight so you wake to rested contours.",
     textureNote:
-      "Silky, dry-touch amber oil that absorbs cleanly without staining linen pillowcases.",
+      "Silky, dry-touch amber oil that absorbs cleanly without staining linen.",
     scentProfile: "Warm Mysore sandalwood, toasted sesame, and dry cedarwood.",
     skinBenefits: [
       "Visibly refines fine lines and rough texture without retinoid irritation",
-      "Locks in underlying serums and creams for deeper overnight recovery",
-      "Rich in vitamin E and omega-6 fatty acids for supple morning elasticity",
+      "Seals in underlying serums and creams for deeper overnight recovery",
+      "Rich in vitamin E and omega-6 fatty acids for morning elasticity",
     ],
     usageRitual: [
       "Dispense three to four drops into the palm of your hand at night.",
-      "Cup hands briefly over the nose and inhale the grounding sandalwood aroma.",
+      "Warm between palms and inhale the grounding sandalwood aroma.",
       "Press gently over your evening cream or directly onto slightly damp skin.",
     ],
     keyIngredients: [
@@ -234,20 +234,20 @@ export const PRODUCTS: Product[] = [
       { label: "Glass Flacon", volume: "120 ml", price: 165, sku: "GAL-ESS-120" },
     ],
     shortDescription:
-      "A cool, mineral-rich treatment essence that floods thirsty skin with birch sap and multi-weight hyaluronic acid.",
+      "A cool, mineral-rich treatment essence with fermented birch sap and hyaluronic acid.",
     editorialStory:
-      "In the Galderi atelier, every ritual begins on damp, receptive skin. Essence Botanique du Matin is neither a sharp astringent toner nor a heavy gel—it is a micro-viscosity dew distilled from Grasse orange blossom and fermented Nordic birch sap. A single press cools, plumps, and multiplies the absorption of every serum that follows.",
+      "In the Galderi atelier, every ritual begins on damp, receptive skin. Essence Botanique du Matin is neither an astringent toner nor a heavy gel. It is a micro-viscosity dew distilled from Grasse orange blossom and fermented Nordic birch sap that prepares the skin for every serum that follows.",
     textureNote:
       "Weightless, cushioned mineral water with a subtle silk slip between the fingers.",
     scentProfile: "Crisp neroli blossom and fresh morning dew.",
     skinBenefits: [
       "Immediately relieves post-cleanse tightness and dehydration lines",
-      "Balances skin surface pH to optimize active serum penetration",
-      "Preps skin with multi-molecular hydration from surface to deeper layers",
+      "Balances skin surface pH to optimize active serum absorption",
+      "Preps skin with multi-molecular hydration without stickiness",
     ],
     usageRitual: [
       "Pour five to six drops into the palms immediately after cleansing.",
-      "Press gently into the face, neck, and décolleté—no cotton pad needed.",
+      "Press gently into the face, neck, and décolleté without a cotton pad.",
       "While skin is still dewy, layer Sérum Éclat Cellulaire.",
     ],
     keyIngredients: [
@@ -259,12 +259,12 @@ export const PRODUCTS: Product[] = [
       {
         name: "Tri-Molecular Hyaluronic Acid",
         origin: "Bio-Fermentation",
-        role: "Hydrates across multiple depths for lasting bounce without stickiness.",
+        role: "Hydrates across multiple depths for lasting bounce.",
       },
       {
         name: "Grasse Orange Blossom Distillate",
         origin: "Grasse, France",
-        role: "Softens and tones delicate skin with gentle botanical clarity.",
+        role: "Softens and tones delicate skin with botanical clarity.",
       },
     ],
     fullIngredientsList:
@@ -288,9 +288,9 @@ export const PRODUCTS: Product[] = [
       { label: "Atelier Pot", volume: "15 ml", price: 185, sku: "GAL-EYE-15" },
     ],
     shortDescription:
-      "A cushioned, non-migrating salve with silk tree bark and French plum oil to brighten tired eyes and soften lip contours.",
+      "A cushioned, non-migrating salve with silk tree bark and French plum kernel oil.",
     editorialStory:
-      "The skin around the eyes and lips reveals every late night first. Baume Regard & Lèvres was crafted to feel like a second skin—cushioned enough to visibly plump dehydration creases on contact, yet clean enough that eye makeup never slips or creases over it.",
+      "The skin around the eyes and lips reveals fatigue first. Baume Regard & Lèvres is crafted to feel like a second skin: cushioned enough to smooth dehydration creases on contact, yet clean enough that concealer never slips or creases over it.",
     textureNote:
       "Velvety, temperature-responsive balm that softens from solid silk to cushion on touch.",
     scentProfile: "Unscented, with a whisper of sweet French plum kernel.",
@@ -343,15 +343,15 @@ export const PRODUCTS: Product[] = [
     ],
     badge: "Atelier Edition",
     shortDescription:
-      "Our three foundational formulations—Sérum Éclat, Crème Velours, and Élixir Santal—presented in a linen-bound keepsake box.",
+      "Sérum Éclat, Crème Velours, and Élixir Santal presented in a linen keepsake box.",
     editorialStory:
-      "Designed as a complete, unhurried morning-to-midnight wardrobe for the skin. Le Coffret Rituel de la Maison brings together our three full-size signature vessels in an architectural ivory linen presentation box, accompanied by a brushed bronze dosing spatula and a numbered ritual card.",
+      "Designed as a complete morning-to-midnight wardrobe for the skin. Le Coffret Rituel de la Maison brings together our three full-size signature vessels in an architectural ivory linen box, accompanied by a brushed bronze spatula and a numbered ritual card.",
     textureNote:
-      "A harmonious progression of textures: water-silk serum, whipped cashmere cream, and dry-touch amber oil.",
-    scentProfile: "Layered Damask rose, warm white tea, and grounding Mysore sandalwood.",
+      "A progression of textures: water-silk serum, whipped cashmere cream, and dry-touch amber oil.",
+    scentProfile: "Layered Damask rose, white tea leaf, and Mysore sandalwood.",
     skinBenefits: [
-      "Delivers a cohesive 24-hour routine for radiance, barrier strength, and overnight renewal",
-      "Saves $105 compared to acquiring each full-size vessel individually",
+      "Delivers a cohesive 24-hour routine for radiance, barrier strength, and renewal",
+      "Offers a $105 privilege compared to acquiring each full-size vessel individually",
       "Includes complimentary couture gift wrapping and handwritten enclosure card",
     ],
     usageRitual: [

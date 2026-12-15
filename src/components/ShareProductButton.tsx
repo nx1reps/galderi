@@ -27,13 +27,12 @@ export function ShareProductButton({
     if (typeof navigator !== "undefined" && navigator.share) {
       try {
         await navigator.share({
-          title: `${name} — Galderi`,
+          title: `${name} | Galderi`,
           text: `${name}: ${subtitle}`,
           url: shareUrl,
         });
         return;
       } catch (err) {
-        // User cancelled or share failed; fall back to clipboard copy
         if (err instanceof Error && err.name === "AbortError") {
           return;
         }
@@ -43,7 +42,7 @@ export function ShareProductButton({
     try {
       await navigator.clipboard.writeText(shareUrl);
       setCopied(true);
-      showToast("Product link copied to clipboard");
+      showToast("Product link copied");
       window.setTimeout(() => setCopied(false), 2400);
     } catch {
       showToast("Unable to copy link");
@@ -54,17 +53,17 @@ export function ShareProductButton({
     <button
       type="button"
       onClick={handleShare}
-      className="inline-flex items-center justify-center gap-2 rounded-full border border-hairline bg-porcelain px-5 py-3.5 text-xs font-semibold uppercase tracking-[0.16em] text-ink transition-colors hover:border-terracotta/60 hover:bg-alabaster"
+      className="inline-flex items-center justify-center gap-2 border border-hairline bg-porcelain px-5 py-4 text-[11px] font-semibold uppercase tracking-[0.18em] text-ink transition-colors hover:border-ink"
       aria-label={`Share ${name}`}
     >
       {copied ? (
         <>
-          <Check className="h-3.5 w-3.5 text-espresso" strokeWidth={1.7} />
-          <span>Link Copied</span>
+          <Check className="h-3.5 w-3.5 text-espresso" strokeWidth={1.6} />
+          <span>Copied</span>
         </>
       ) : (
         <>
-          <Share2 className="h-3.5 w-3.5 text-espresso" strokeWidth={1.6} />
+          <Share2 className="h-3.5 w-3.5 text-ink" strokeWidth={1.5} />
           <span>Share</span>
         </>
       )}

@@ -27,6 +27,7 @@ export interface BagItem {
 
 interface BagContextValue {
   items: BagItem[];
+  savedSlugs: string[];
   isOpen: boolean;
   totalItems: number;
   subtotal: number;
@@ -39,31 +40,39 @@ interface BagContextValue {
   updateQuantity: (sku: string, quantity: number) => void;
   removeItem: (sku: string) => void;
   clearBag: () => void;
+  toggleSaved: (slug: string, name?: string) => void;
   showToast: (message: string) => void;
 }
 
 const BagContext = createContext<BagContextValue | undefined>(undefined);
 
-const STORAGE_KEY = "galderi_bag_v1";
+const BAG_STORAGE_KEY = "galderi_bag_v1";
+const SAVED_STORAGE_KEY = "galderi_saved_v1";
 const BAG_CHANGE_EVENT = "galderi-bag-change";
-const EMPTY_ITEMS: BagItem[] = [];
+const SAVED_CHANGE_EVENT = "galderi-saved-change";
 
-let cachedRaw: string | null = null;
-let cachedParsed: BagItem[] = EMPTY_ITEMS;
+const EMPTY_ITEMS: BagItem[] = [];
+const EMPTY_SAVED: string[] = [];
+
+let cachedBagRaw: string | null = null;
+let cachedBagParsed: BagItem[] = EMPTY_ITEMS;
+
+let cachedSavedRaw: string | null = null;
+let cachedSavedParsed: string[] = EMPTY_SAVED;
 
 function getBagSnapshot(): BagItem[] {
   if (typeof window === "undefined") return EMPTY_ITEMS;
   try {
-    const raw = window.localStorage.getItem(STORAGE_KEY);
-    if (raw === cachedRaw) return cachedParsed;
-    cachedRaw = raw;
+    const raw = window.localStorage.getItem(BAG_STORAGE_KEY);
+    if (raw === cachedBagRaw) return cachedBagParsed;
+    cachedBagRaw = raw;
     if (!raw) {
-      cachedParsed = EMPTY_ITEMS;
-      return cachedParsed;
+      cachedBagParsed = EMPTY_ITEMS;
+      return cachedBagParsed;
     }
     const parsed = JSON.parse(raw);
-    cachedParsed = Array.isArray(parsed) ? (parsed as BagItem[]) : EMPTY_ITEMS;
-    return cachedParsed;
+    cachedBagParsed = Array.isArray(parsed) ? (parsed as BagItem[]) : EMPTY_ITEMS;
+    return cachedBagParsed;
   } catch {
     return EMPTY_ITEMS;
   }
@@ -75,7 +84,7 @@ function getServerBagSnapshot(): BagItem[] {
 
 function subscribeBag(callback: () => void): () => void {
   const onStorage = (e: StorageEvent) => {
-    if (e.key === STORAGE_KEY) callback();
+    if (e.key === BAG_STORAGE_KEY) callback();
   };
   const onCustom = () => callback();
   window.addEventListener("storage", onStorage);
@@ -89,10 +98,57 @@ function subscribeBag(callback: () => void): () => void {
 function writeBagToStorage(nextItems: BagItem[]) {
   try {
     const serialized = JSON.stringify(nextItems);
-    cachedRaw = serialized;
-    cachedParsed = nextItems;
-    window.localStorage.setItem(STORAGE_KEY, serialized);
+    cachedBagRaw = serialized;
+    cachedBagParsed = nextItems;
+    window.localStorage.setItem(BAG_STORAGE_KEY, serialized);
     window.dispatchEvent(new Event(BAG_CHANGE_EVENT));
+  } catch {
+    // Ignore storage write errors
+  }
+}
+
+function getSavedSnapshot(): string[] {
+  if (typeof window === "undefined") return EMPTY_SAVED;
+  try {
+    const raw = window.localStorage.getItem(SAVED_STORAGE_KEY);
+    if (raw === cachedSavedRaw) return cachedSavedParsed;
+    cachedSavedRaw = raw;
+    if (!raw) {
+      cachedSavedParsed = EMPTY_SAVED;
+      return cachedSavedParsed;
+    }
+    const parsed = JSON.parse(raw);
+    cachedSavedParsed = Array.isArray(parsed) ? (parsed as string[]) : EMPTY_SAVED;
+    return cachedSavedParsed;
+  } catch {
+    return EMPTY_SAVED;
+  }
+}
+
+function getServerSavedSnapshot(): string[] {
+  return EMPTY_SAVED;
+}
+
+function subscribeSaved(callback: () => void): () => void {
+  const onStorage = (e: StorageEvent) => {
+    if (e.key === SAVED_STORAGE_KEY) callback();
+  };
+  const onCustom = () => callback();
+  window.addEventListener("storage", onStorage);
+  window.addEventListener(SAVED_CHANGE_EVENT, onCustom);
+  return () => {
+    window.removeEventListener("storage", onStorage);
+    window.removeEventListener(SAVED_CHANGE_EVENT, onCustom);
+  };
+}
+
+function writeSavedToStorage(nextSlugs: string[]) {
+  try {
+    const serialized = JSON.stringify(nextSlugs);
+    cachedSavedRaw = serialized;
+    cachedSavedParsed = nextSlugs;
+    window.localStorage.setItem(SAVED_STORAGE_KEY, serialized);
+    window.dispatchEvent(new Event(SAVED_CHANGE_EVENT));
   } catch {
     // Ignore storage write errors
   }
@@ -104,6 +160,11 @@ export function BagProvider({ children }: { children: React.ReactNode }) {
     getBagSnapshot,
     getServerBagSnapshot
   );
+  const savedSlugs = useSyncExternalStore(
+    subscribeSaved,
+    getSavedSnapshot,
+    getServerSavedSnapshot
+  );
   const [isOpen, setIsOpen] = useState(false);
   const [toastMessage, setToastMessage] = useState<string | null>(null);
 
@@ -113,7 +174,7 @@ export function BagProvider({ children }: { children: React.ReactNode }) {
 
   useEffect(() => {
     if (!toastMessage) return;
-    const timer = window.setTimeout(() => setToastMessage(null), 3200);
+    const timer = window.setTimeout(() => setToastMessage(null), 3000);
     return () => window.clearTimeout(timer);
   }, [toastMessage]);
 
@@ -152,7 +213,7 @@ export function BagProvider({ children }: { children: React.ReactNode }) {
       }
       writeBagToStorage(next);
       setIsOpen(true);
-      showToast(`${product.name} added to your bag`);
+      showToast(`${product.name} added to bag`);
     },
     [showToast]
   );
@@ -177,6 +238,23 @@ export function BagProvider({ children }: { children: React.ReactNode }) {
     writeBagToStorage([]);
   }, []);
 
+  const toggleSaved = useCallback(
+    (slug: string, name?: string) => {
+      const current = getSavedSnapshot();
+      const exists = current.includes(slug);
+      const next = exists
+        ? current.filter((s) => s !== slug)
+        : [...current, slug];
+      writeSavedToStorage(next);
+      showToast(
+        exists
+          ? `${name ?? "Formulation"} removed from saved`
+          : `${name ?? "Formulation"} saved to wishlist`
+      );
+    },
+    [showToast]
+  );
+
   const totalItems = useMemo(
     () => items.reduce((sum, item) => sum + item.quantity, 0),
     [items]
@@ -200,6 +278,7 @@ export function BagProvider({ children }: { children: React.ReactNode }) {
   const value = useMemo<BagContextValue>(
     () => ({
       items,
+      savedSlugs,
       isOpen,
       totalItems,
       subtotal,
@@ -212,10 +291,12 @@ export function BagProvider({ children }: { children: React.ReactNode }) {
       updateQuantity,
       removeItem,
       clearBag,
+      toggleSaved,
       showToast,
     }),
     [
       items,
+      savedSlugs,
       isOpen,
       totalItems,
       subtotal,
@@ -228,6 +309,7 @@ export function BagProvider({ children }: { children: React.ReactNode }) {
       updateQuantity,
       removeItem,
       clearBag,
+      toggleSaved,
       showToast,
     ]
   );
